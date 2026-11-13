@@ -5,10 +5,17 @@
 
 dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/bootstrap.lua")
 
+-- Keep core WM, hardware and system keybindings, but drop Omarchy's
+-- preinstalled app/web-app launchers (Signal, Obsidian, ChatGPT, Calendar,
+-- Photos, X, …). Personal launchers use SUPER + ALT and live in hypr.bindings.
+omarchy_preinstalled_bindings = false
+
 require("default.hypr.omarchy")
 
 require("hypr.monitors")
 require("hypr.input")
+-- Pin the core defaults we intentionally keep before personal overrides.
+require("hypr.bindings-kept")
 require("hypr.bindings")
 require("hypr.looknfeel")
 require("hypr.plugins")

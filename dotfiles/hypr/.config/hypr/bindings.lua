@@ -7,8 +7,10 @@
 --
 -- Conventions carried over from our v3 setup:
 --   * window/workspace management lives on plain SUPER (+ modifiers)
---   * application launchers always carry an ALT modifier; terminals are the
---     exception at SUPER + RETURN
+--   * application launchers always carry an ALT modifier; the exceptions are
+--     the terminal at SUPER + RETURN and the app menu at SUPER + D
+--   * Omarchy's preinstalled app/web-app launchers are disabled in
+--     hyprland.lua; core defaults we keep are pinned in hypr.bindings-kept
 
 local hy3 = hl.plugin.hy3
 
@@ -62,8 +64,8 @@ o.bind("SUPER + SHIFT + V", "Toggle split direction", hy3.make_group("opposite")
 o.bind("SUPER + E", "Toggle split layout", hy3.change_group("toggletab"))
 o.bind("SUPER + W", "Toggle tab group", hy3.make_group("tab", { toggle = true }))
 
--- Focus parent / child (i3: $mod+a). SUPER + SHIFT + A was ChatGPT webapp.
-hl.unbind("SUPER + SHIFT + A")
+-- Focus parent / child (i3: $mod+a). The ChatGPT web-app bind on
+-- SUPER + SHIFT + A is gated off by omarchy_preinstalled_bindings.
 o.bind("SUPER + A", "Focus parent", hy3.change_focus("raise"))
 o.bind("SUPER + SHIFT + A", "Focus child", hy3.change_focus("lower"))
 
@@ -195,14 +197,26 @@ o.bind(
   'uwsm-app -- xdg-terminal-exec --working-directory="$(omarchy-cmd-terminal-cwd)"'
 )
 
+-- Tmux (v3 key). The preinstalled launcher is disabled by
+-- omarchy_preinstalled_bindings, so keep the key explicitly.
+o.bind("SUPER + ALT + RETURN", "Tmux", { omarchy = "terminal-tmux" })
+
 -- App launcher (i3: $mod+d via rofi/dmenu). SUPER + SPACE keeps the menu.
 o.bind("SUPER + D", "Launch apps", "omarchy-menu toggle apps")
 
--- Browser
+-- Browser. Non-ALT defaults are released so launchers stay under SUPER + ALT.
+hl.unbind("SUPER + SHIFT + RETURN")
+hl.unbind("SUPER + SHIFT + B")
+hl.unbind("SUPER + SHIFT + ALT + B")
 o.bind("SUPER + ALT + B", "Browser", { omarchy = "browser" })
 o.bind("SUPER + ALT + SHIFT + B", "Browser (private)", { omarchy = "browser --private" })
 
--- File manager (quattro's own variants live on SUPER + SHIFT + F ± ALT)
+-- File manager. SUPER + ALT + F collides with tiling's "Full width";
+-- SUPER + ALT + SHIFT + F duplicates our cwd launcher; SUPER + SHIFT + F is
+-- the non-ALT upstream variant. Release all three.
+hl.unbind("SUPER + ALT + F")
+hl.unbind("SUPER + ALT + SHIFT + F")
+hl.unbind("SUPER + SHIFT + F")
 o.bind("SUPER + ALT + F", "File manager", { omarchy = "nautilus" })
 o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { omarchy = "nautilus-cwd" })
 

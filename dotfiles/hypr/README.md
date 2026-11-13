@@ -18,6 +18,7 @@ stow --target="$HOME" --dir=dotfiles hypr
 | File | Description |
 |---|---|
 | `hyprland.lua` | Entry point: loads Omarchy defaults, then personal modules |
+| `bindings-kept.lua` | Omarchy core bindings we keep, pinned for the eventual full default disable |
 | `bindings.lua` | i3-style keybindings via `hl.plugin.hy3` |
 | `input.lua` | Keyboard layout/variant, repeat rate |
 | `looknfeel.lua` | Gaps, borders, dimming; guarded hy3/dwindle layout flag |
